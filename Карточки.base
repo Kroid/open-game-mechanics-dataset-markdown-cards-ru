@@ -1,0 +1,115 @@
+filters:
+  and:
+    - file.inFolder("Карточки")
+formulas:
+  механик: file.links.length
+properties:
+  file.name:
+    displayName: Карточка
+  formula.механик:
+    displayName: Механики
+views:
+  - type: table
+    name: Все механики
+    filters:
+      and:
+        - file.inFolder("Карточки/Механики")
+    groupBy:
+      property: категория
+      direction: ASC
+    order:
+      - file.name
+      - роль в MVP
+      - сложность реализации
+      - стоимость реализации
+  - type: table
+    name: Ядро MVP
+    filters:
+      and:
+        - file.inFolder("Карточки/Механики")
+        - note["роль в MVP"] == "ядро"
+    order:
+      - file.name
+      - категория
+      - стоимость реализации
+      - стоимость настройки
+      - риск сети
+    sort:
+      - property: note["стоимость реализации"]
+        direction: ASC
+    summaries:
+      стоимость реализации: Sum
+      стоимость настройки: Average
+  - type: table
+    name: Ядро и дёшево
+    filters:
+      and:
+        - file.inFolder("Карточки/Механики")
+        - note["роль в MVP"] == "ядро"
+        - note["стоимость реализации"] <= 3
+    order:
+      - file.name
+      - категория
+      - стоимость реализации
+      - сложность реализации
+    sort:
+      - property: note["стоимость реализации"]
+        direction: ASC
+  - type: table
+    name: Без роли в MVP
+    filters:
+      and:
+        - file.inFolder("Карточки/Механики")
+        - note["роль в MVP"] == null
+    groupBy:
+      property: категория
+      direction: ASC
+    order:
+      - file.name
+      - сложность реализации
+      - обновлено
+  - type: table
+    name: Игры
+    filters:
+      and:
+        - file.inFolder("Карточки/Игры")
+    order:
+      - file.name
+      - formula.механик
+    sort:
+      - property: formula.механик
+        direction: DESC
+  - type: table
+    name: Игры с 10+ механиками
+    filters:
+      and:
+        - file.inFolder("Карточки/Игры")
+        - formula.механик >= 10
+    order:
+      - file.name
+      - formula.механик
+    sort:
+      - property: formula.механик
+        direction: DESC
+  - type: table
+    name: Категории
+    filters:
+      and:
+        - file.inFolder("Карточки/Категории")
+    order:
+      - file.name
+      - formula.механик
+    sort:
+      - property: formula.механик
+        direction: DESC
+  - type: table
+    name: Справочник
+    filters:
+      and:
+        - file.inFolder("Карточки/Справочник")
+    groupBy:
+      property: вид
+      direction: ASC
+    order:
+      - file.name
+      - вид
